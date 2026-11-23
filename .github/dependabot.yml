@@ -38,7 +38,8 @@ updates:
           - prisma
           - "@prisma/*"
 
-  # Actions used by the workflows.
+  # Actions used by the workflows. They are pinned to a full commit SHA, as the repository settings require,
+  # with the version in a comment: Dependabot updates both.
   - package-ecosystem: github-actions
     directory: /
     schedule:
