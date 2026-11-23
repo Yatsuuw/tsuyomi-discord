@@ -1,12 +1,13 @@
 # syntax=docker/dockerfile:1
 
-# Alpine release shared by every stage, so that the native SQLite module built here runs unchanged in the
-# final image (same C library, same Node 24 ABI).
-ARG ALPINE=3.24
+# Base images, each named by its exact version and pinned to its digest. Dependabot reads these two lines
+# and proposes their updates (see .github/dependabot.yml).
+# Both must stay on the same Alpine release (3.24 here), so that the native SQLite module built in the
+# first one runs unchanged in the final image (same C library, same Node 24 ABI): change both together.
 ARG DATABASE_URL=file:/app/data/tsuyomi.sqlite
 
 # ---- Shared base of the install stages: official Node image, pnpm and the dependency manifests --------
-FROM node:24-alpine${ALPINE} AS base
+FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS base
 ARG DATABASE_URL
 WORKDIR /app
 ENV DATABASE_URL=${DATABASE_URL}
@@ -47,7 +48,7 @@ CMD ["node_modules/.bin/prisma", "migrate", "deploy"]
 # ---- Root file system of the production image, assembled file by file ---------------------------------
 # Only what the bot needs to run: Alpine's Node binary (52 MB, against 126 MB for the official one), the
 # shared libraries it links, and the language data of the bot's languages. No shell, no package manager.
-FROM alpine:${ALPINE} AS rootfs
+FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS rootfs
 # Languages the bot formats dates and numbers in, on top of English. Add a language here when adding its
 # file to src/i18n/locales.
 ARG LOCALES="fr"
