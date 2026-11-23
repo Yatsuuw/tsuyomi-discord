@@ -52,5 +52,28 @@ updates:
         patterns:
           - "*"
 
-# The base images of the Dockerfile are not listed: their version goes through the ALPINE build argument,
-# which Dependabot cannot follow. Update it by hand.
+  # Base images of the Dockerfile (node and alpine), pinned to a digest: Dependabot updates the version
+  # and the digest together, including when an image is rebuilt for a security fix under the same tag.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: build(deps)
+    ignore:
+      # The bot runs on Node 24, like its type declarations.
+      - dependency-name: node
+        update-types:
+          - version-update:semver-major
+      # Both images must stay on the same Alpine release: moving to the next one (3.25...) is done by
+      # hand, on both lines at once. Patch releases and rebuilt images still come automatically.
+      - dependency-name: alpine
+        update-types:
+          - version-update:semver-major
+          - version-update:semver-minor
+    groups:
+      # Both images in one pull request, checked together by the "image" check.
+      base-images:
+        patterns:
+          - "*"
