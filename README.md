@@ -128,6 +128,8 @@ What watches over the code:
 
 Text coming from AniList is cleaned before it is displayed: HTML tags are removed (`src/utils/text/stripTags.ts`) and AniList markup is converted to Discord markdown (`src/utils/text/cleanDescription.ts`).
 
+Every action the workflows use is pinned to a full commit SHA, with its version in a comment (`actions/checkout@3d3c42e… # v7.0.1`): a tag can be moved to other code, a commit cannot. Only those actions are allowed to run in the repository, and Dependabot keeps the SHAs up to date.
+
 To report a vulnerability, follow the [Security Policy](SECURITY.md) rather than opening a public issue.
 
 ## Structure
