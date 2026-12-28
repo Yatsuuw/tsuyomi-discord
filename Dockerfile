@@ -7,7 +7,7 @@
 ARG DATABASE_URL=file:/app/data/tsuyomi.sqlite
 
 # ---- Shared base of the install stages: official Node image, pnpm and the dependency manifests --------
-FROM node:24.23.0-alpine3.24@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS base
+FROM node:24.24.0-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 AS base
 ARG DATABASE_URL
 WORKDIR /app
 ENV DATABASE_URL=${DATABASE_URL}
