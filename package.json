@@ -25,13 +25,13 @@
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "7.10.1",
     "@prisma/client": "7.10.1",
-    "discord.js": "14.28.1"
+    "discord.js": "14.29.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
-    "@types/node": "^24.19.4",
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^24.19.5",
     "prisma": "7.10.1",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "allowScripts": {
     "@prisma/engines@7.10.1": true,
