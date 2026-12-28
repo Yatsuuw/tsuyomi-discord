@@ -9,3 +9,4 @@ LICENSE
 .github
 compose.yaml
 *.sqlite
+package-lock.json

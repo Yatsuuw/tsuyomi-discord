@@ -5,3 +5,7 @@ src/generated/
 .env
 *.log
 backup.sqlite
+
+# The project is installed with pnpm (pnpm-lock.yaml): a lockfile left by npm would be ignored by the
+# install, yet still read by Dependabot.
+package-lock.json
